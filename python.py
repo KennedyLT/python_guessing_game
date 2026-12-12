@@ -419,14 +419,28 @@ grocery_list(0)
 
 
 import random
-true_number = random.randint(1,100)
+
+difficulty_ranges = {
+    'easy': (1, 50),
+    'medium': (1, 100),
+    'hard': (1, 200),
+}
+
+while True:
+    difficulty = input('Choose a difficulty (easy, medium, hard): ').strip().lower()
+    if difficulty in difficulty_ranges:
+        break
+    print('Please choose easy, medium, or hard.')
+
+min_number, max_number = difficulty_ranges[difficulty]
+true_number = random.randint(min_number, max_number)
 true_number
 
 
 # In[9]:
 
 
-guess_number = int(input('Enter you guess between 1 and 100:'))
+guess_number = int(input('Enter you guess between {} and {}:'.format(min_number, max_number)))
 guess_number
 
 
@@ -440,11 +454,11 @@ while True:
         
     elif guess_number < true_number:
         print('YOUR GUESS IS LOW, PLEASE TRY AGAIN')
-        guess_number = int(input('Enter you guess between 1 and 100:'))
+        guess_number = int(input('Enter your guess between {} and {}:'.format(min_number, max_number)))
         
     elif guess_number > true_number:
         print('YOUR GUESS IS HIGH, PLEASE TRY AGAIN')
-        guess_number = int(input('Enter your guess between 1 and 100:'))
+        guess_number = int(input('Enter your guess between {} and {}:'.format(min_number, max_number)))
         
 
 
